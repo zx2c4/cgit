@@ -33,17 +33,17 @@ static int print_ref_info(const struct reference *ref, void *cb_data)
 
 static void print_pack_info(void)
 {
-	struct odb_source *source;
+	struct odb_source_files *files;
 	char *offset;
 
 	ctx.page.mimetype = "text/plain";
 	ctx.page.filename = "objects/info/packs";
 	cgit_print_http_headers();
 	odb_reprepare(the_repository->objects);
-	for (source = the_repository->objects->sources; source; source = source->next) {
-		struct odb_source_files *files = odb_source_files_downcast(source);
+	files = odb_source_files_downcast(the_repository->objects->source);
+	for (struct odb_files_dir *dir = files->dirs->next; dir; dir = dir->next) {
 		struct packfile_list_entry *e;
-		for (e = files->packed->packs.head; e; e = e->next) {
+		for (e = dir->packed->packs.head; e; e = e->next) {
 			struct packed_git *p = e->pack;
 			if (p->pack_local) {
 				offset = strrchr(p->pack_name, '/');

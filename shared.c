@@ -261,7 +261,7 @@ static int load_mmfile(mmfile_t *file, const struct object_id *oid)
 static char *diffbuf = NULL;
 static int buflen = 0;
 
-static int filediff_cb(void *priv, mmbuffer_t *mb, int nbuf)
+static int filediff_cb(void *priv, mmfile_t *mb, int nbuf)
 {
 	int i;
 
